@@ -90,6 +90,28 @@
   .legend span{display:inline-flex;align-items:center;gap:7px}
   .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
 
+  .howto{background:#eef4ff;border:1px solid #cddcff;color:#23406e;border-radius:var(--radius);padding:14px 18px;margin-top:14px;font-size:14px;line-height:1.55}
+  .howto b{color:#122a55}
+
+  .part{position:relative;transition:opacity .2s ease,background .2s ease}
+  .part .grip{position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:#b7c1cf;font-size:15px;letter-spacing:-3px;line-height:1;cursor:grab;user-select:none;padding:8px 5px}
+  .part:hover .grip{color:#5b6779}
+  .part.dragging{opacity:.35;background:#eef4ff}
+  .part.just-moved{animation:partFlash 1.6s ease}
+  @keyframes partFlash{0%{background:#dff3e8}100%{background:transparent}}
+  .part.off{opacity:.45}
+  .part.off .nm,.part.off .buy .p{text-decoration:line-through}
+  .part.off .buy .p{color:#8a95a6}
+  .part.off .pic{filter:grayscale(1)}
+  .tog{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
+  .tog input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;margin:0}
+  .tog:hover{color:var(--ink)}
+  .parts{position:relative;transition:background .15s ease}
+  .parts.dragover{background:#eef4ff;outline:2px dashed #9db8ff;outline-offset:-8px;border-radius:12px}
+  .parts.dragover::after{content:"Отпустите, чтобы перенести сюда";position:absolute;right:20px;top:10px;font-size:12.5px;font-weight:700;color:#2b6cf6;background:#fff;border:1px solid #cddcff;border-radius:999px;padding:4px 10px;pointer-events:none}
+  .sum.edited{border-color:#f0d9a8;box-shadow:0 0 0 3px #fff4e0,var(--shadow)}
+  .sum .edit-note{display:inline-block;margin-top:10px;align-self:flex-start;font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff4e0;border:1px solid #f0d9a8;border-radius:999px;padding:2px 9px}
+
   footer{margin-top:36px;color:var(--muted);font-size:13px;line-height:1.6}
   footer b{color:var(--ink)}
 
@@ -103,6 +125,7 @@
     .part .buy .lk{margin-top:0}
     .hero{padding:28px 22px}
     .build-head,.power-box,.parts,.build-foot{padding-left:20px;padding-right:20px}
+    .part .grip{display:none}
   }
 </style>
 </head>
@@ -123,6 +146,10 @@
   <div class="note">
     <div style="font-size:20px;line-height:1">⚠️</div>
     <div><b>Про цены на память и диски.</b> В декабре 2026 DDR5 и HDD заметно подорожали — это видно по реальным ценам из наличия. Поэтому 16 ГБ ОЗУ и 1 ТБ HDD занимают большую долю бюджета. Цены и наличие быстро меняются: перед покупкой откройте ссылку «Купить» и сверьте итог. В стоимость сборок <b>не входит корпус</b> (его не заказывали), клавиатура, мышь, роутер и Windows.</div>
+  </div>
+
+  <div class="howto">
+    <b>Как менять ценник:</b> снимите галочку «В ценнике» у любой позиции — карточка останется на месте, но перестанет учитываться в итоге. Карточку можно перетащить за значок ⋮⋮ (или за саму карточку) в другую сборку — итоги обеих сборок и верхние карточки пересчитаются автоматически. При ручном переносе совместимость не проверяется: следите за сокетом, памятью и мощностью БП. Тексты «Что потянет» и списки в верхних карточках описывают исходный состав сборок.
   </div>
 
   <!-- ===================== SUMMARY ===================== -->
@@ -440,5 +467,135 @@
   </footer>
 
 </div>
+
+<script>
+(function(){
+  var fmt = function(n){ return Math.round(n).toLocaleString('ru-RU').replace(/\u00A0/g, ' '); };
+  var builds = Array.prototype.slice.call(document.querySelectorAll('.build'));
+  var sums = Array.prototype.slice.call(document.querySelectorAll('.summary .sum'));
+  var dragging = null;
+
+  function parsePrice(part){
+    var el = part.querySelector('.buy .p');
+    return Number((el ? el.textContent : '').replace(/[^\d]/g, '')) || 0;
+  }
+
+  sums.forEach(function(card, i){ if(builds[i]) card.dataset.build = builds[i].id; });
+
+  function buildTotal(build){
+    var total = 0;
+    build.querySelectorAll('.parts .part').forEach(function(part){
+      if(!part.classList.contains('off')) total += parsePrice(part);
+    });
+    return total;
+  }
+
+  function recalc(){
+    builds.forEach(function(build){
+      var sum = buildTotal(build);
+      var headPrice = build.querySelector('.build-head .price .v');
+      if(headPrice) headPrice.textContent = fmt(sum) + ' ₽';
+      var footPrice = build.querySelector('.build-foot .sumline b');
+      if(footPrice) footPrice.textContent = fmt(sum) + ' ₽';
+
+      var card = sums.filter(function(c){ return c.dataset.build === build.id; })[0];
+      if(card){
+        var totalEl = card.querySelector('.total');
+        if(totalEl) totalEl.innerHTML = fmt(sum) + ' <small>₽</small>';
+        var edited = String(sum) !== String(card.dataset.base);
+        card.classList.toggle('edited', edited);
+        var note = card.querySelector('.edit-note');
+        if(edited && !note){
+          note = document.createElement('div');
+          note.className = 'edit-note';
+          note.textContent = 'состав изменён';
+          card.appendChild(note);
+        } else if(!edited && note){
+          note.remove();
+        }
+      }
+    });
+  }
+
+  document.querySelectorAll('.parts .part').forEach(function(part){
+    part.dataset.price = String(parsePrice(part));
+
+    var grip = document.createElement('span');
+    grip.className = 'grip';
+    grip.title = 'Перетащите карточку в другую сборку';
+    grip.setAttribute('aria-hidden', 'true');
+    grip.textContent = '⋮⋮';
+    part.insertBefore(grip, part.firstChild);
+
+    var buy = part.querySelector('.buy');
+    if(buy){
+      var label = document.createElement('label');
+      label.className = 'tog';
+      label.title = 'Снять галочку — позиция не учитывается в итоговой цене';
+      label.innerHTML = '<input type="checkbox" checked><span>В ценнике</span>';
+      buy.appendChild(label);
+      label.querySelector('input').addEventListener('change', function(e){
+        part.classList.toggle('off', !e.target.checked);
+        recalc();
+      });
+    }
+
+    part.draggable = true;
+    part.querySelectorAll('img, a, input, label').forEach(function(el){ el.setAttribute('draggable', 'false'); });
+
+    part.addEventListener('mousedown', function(e){
+      part.draggable = !e.target.closest('a, input, label, button');
+    });
+
+    part.addEventListener('dragstart', function(e){
+      if(e.target.closest('a, input, label')){ e.preventDefault(); return; }
+      dragging = part;
+      part.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', (part.querySelector('.nm') || {}).textContent || 'part'); } catch(_){}
+    });
+
+    part.addEventListener('dragend', function(){
+      part.classList.remove('dragging');
+      part.draggable = true;
+      dragging = null;
+      document.querySelectorAll('.parts.dragover').forEach(function(z){ z.classList.remove('dragover'); });
+    });
+  });
+
+  document.querySelectorAll('.parts').forEach(function(zone){
+    zone.addEventListener('dragover', function(e){
+      if(!dragging) return;
+      if(zone.closest('.build') === dragging.closest('.build')) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      zone.classList.add('dragover');
+    });
+    zone.addEventListener('dragleave', function(e){
+      if(!zone.contains(e.relatedTarget)) zone.classList.remove('dragover');
+    });
+    zone.addEventListener('drop', function(e){
+      if(!dragging) return;
+      var zoneBuild = zone.closest('.build');
+      if(zoneBuild === dragging.closest('.build')){ zone.classList.remove('dragover'); return; }
+      e.preventDefault();
+      zone.classList.remove('dragover');
+      var moved = dragging;
+      zone.appendChild(moved);
+      moved.classList.remove('dragging');
+      moved.classList.add('just-moved');
+      setTimeout(function(){ moved.classList.remove('just-moved'); }, 1600);
+      dragging = null;
+      recalc();
+    });
+  });
+
+  builds.forEach(function(build){
+    var card = sums.filter(function(c){ return c.dataset.build === build.id; })[0];
+    if(card) card.dataset.base = String(buildTotal(build));
+  });
+  recalc();
+})();
+</script>
 </body>
 </html>
