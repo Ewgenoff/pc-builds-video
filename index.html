@@ -28,7 +28,7 @@
   .note{display:flex;gap:14px;align-items:flex-start;background:var(--amber-soft);border:1px solid #f3dfb8;color:#5c4413;border-radius:var(--radius);padding:16px 18px;margin-top:18px;font-size:14.5px}
   .note b{color:#3e2e08}
 
-  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
   .sum{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .sum .tag{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .sum h3{margin:6px 0 12px;font-size:20px}
@@ -115,6 +115,10 @@
   footer{margin-top:36px;color:var(--muted);font-size:13px;line-height:1.6}
   footer b{color:var(--ink)}
 
+  .build.variant4 .kicker{color:#b7791f}
+  .cmp{font-size:12.5px;color:#4a5a70;margin-top:6px;line-height:1.45;background:#f5f8fc;border:1px solid #e3e8ef;border-radius:8px;padding:5px 9px;display:inline-block}
+  .cmp b{color:var(--ink)}
+  @media (max-width:1100px) and (min-width:921px){ .summary{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:920px){
     .summary{grid-template-columns:1fr}
     .checks{grid-template-columns:1fr}
@@ -133,8 +137,8 @@
 <div class="wrap">
 
   <header class="hero">
-    <h1>Три сборки ПК для видеомонтажа</h1>
-    <p>Без игр: упор на процессор, аппаратное кодирование видео (AV1 / HEVC / H.264) и качественный 2K-монитор. Бюджет, середина и мощный вариант — всё совместимо между собой, корпус и монитор входят в цену.</p>
+    <h1>Четыре сборки ПК для видеомонтажа</h1>
+    <p>Без игр: упор на процессор, аппаратное кодирование видео (AV1 / HEVC / H.264) и качественный 2K-монитор. Бюджет, середина, мощный вариант и вариант №4 со скриншота (32 ГБ ОЗУ, два диска по 1 ТБ) — всё совместимо между собой, корпус и монитор входят в цену.</p>
     <div class="meta">
       <span class="chip">Златоуст, Челябинская обл.</span>
       <span class="chip">Цены проверены 18.12.2026</span>
@@ -192,6 +196,19 @@
         <li>Задачи: <b>уверенный 4K-монтаж</b></li>
       </ul>
       <a class="btn" href="#power">Смотреть сборку</a>
+    </div>
+    <div class="sum">
+      <div class="tag" style="color:#b7791f">Вариант 4 · со скриншота</div>
+      <h3>Ryzen 5 8600G + 32 ГБ</h3>
+      <div class="total">159 523 <small>₽</small></div>
+      <ul>
+        <li><b>6 ядер / 12 потоков</b>, iGPU Radeon 760M</li>
+        <li>32 ГБ DDR5 (2×16), 2× Samsung 990 EVO Plus 1 ТБ</li>
+        <li>Корпус DeepCool CC360 ARGB</li>
+        <li>Монитор 27″ 2K mini-LED 180 Гц</li>
+        <li>Задачи: <b>1080p-монтаж с запасом по памяти</b></li>
+      </ul>
+      <a class="btn" href="#variant4">Смотреть сборку</a>
     </div>
   </section>
 
@@ -430,6 +447,92 @@
     </div>
   </section>
 
+  <!-- ===================== VARIANT 4 ===================== -->
+  <section class="build variant4" id="variant4">
+    <div class="build-head">
+      <div>
+        <div class="kicker">Четвёртый вариант · по вашему скриншоту</div>
+        <h2>Ryzen 5 8600G + Patriot Viper Venom 32 ГБ + 2× Samsung 1 ТБ</h2>
+        <p class="desc">Тот же 8600G, но плата MSI PRO B650M-P, 32 ГБ памяти (2×16 ГБ 5600 МГц), тихий кулер ID-COOLING SE-214-XT Basic и монитор Xiaomi на mini-LED. Вместо одного диска 2 ТБ — <b>два Samsung 990 EVO Plus по 1 ТБ</b> (суммарно 2 ТБ): один под систему и программы, второй — под исходники, проекты и архив.</p>
+      </div>
+      <div class="price"><div class="v">159 523 ₽</div><div class="l">с корпусом и mini-LED монитором</div></div>
+    </div>
+    <div class="power-box">
+      <b>Что потянет:</b> монтаж 1080p (60 к/с) в Premiere Pro, DaVinci Resolve и CapCut — порезка, склейки, переходы, цветокоррекция, титры; быстрый аппаратный экспорт H.264/HEVC/AV1 через Radeon 760M. 32 ГБ памяти дают запас для тяжёлых таймлайнов, многозадачности и работы с 4K-исходниками с прокси. Два диска по 1 ТБ: первый — система, программы и кэш, второй — исходники и архив. Монитор mini-LED с 1152 зонами локального затемнения и HDR1000 — очень сочная картинка для цветокоррекции; матрица 180 Гц — бонус.
+      <div class="cmp"><b>Цены на 18.12.2026, где дешевле и что в наличии:</b> DNS — процессор 14 999 ₽ (1 магазин, завтра), плата 11 599 ₽ (2 магазина, завтра), БП 4 899 ₽ (1 магазин, завтра); Ozon — ОЗУ 46 305 ₽ (83 шт, 22 дек.), кулер 1 419 ₽ (663 шт, послезавтра), оба SSD по 23 865 ₽ (23 дек.), монитор 28 222 ₽ (24 шт, 22 дек.); Ситилинк — корпус CC360 4 350 ₽ (1 шт в магазине, сегодня). Сравнение: в Ситилинке ОЗУ Viper Venom 2×16 6000 — 63 600 ₽ (3 шт на складе), монитора Xiaomi 27i нет в наличии; на Ozon точный 27i (ELA5585EU) — 33 309 ₽ (1 шт, 23 дек.); в DNS SE-214-XT V2 — 1 999 ₽; БП DeepCool PK550D со скриншота в продаже не найден (DNS — нет, Ситилинк — только PK650D V2 6 250 ₽, Ozon — PF550 4 410 ₽), поэтому взят PK650D 650 Вт 80+ Bronze за 4 899 ₽. Видеокарты нет — работает встроенная Radeon 760M.</div>
+    </div>
+    <div class="parts">
+
+      <div class="part">
+        <div class="pic"><img src="img/cpu_budget.jpg" alt="AMD Ryzen 5 8600G"></div>
+        <div><div class="cat">Процессор</div><div class="nm">AMD Ryzen 5 8600G (OEM)</div>
+          <div class="sp"><span>AM5 · Zen 4</span><span class="sep">·</span><span>6 ядер / 12 потоков</span><span class="sep">·</span><span>4.3–5.0 ГГц</span><span class="sep">·</span><span>Radeon 760M (8 CU RDNA 3)</span><span class="sep">·</span><span>AV1 / HEVC / H.264</span><span class="sep">·</span><span>65 Вт</span></div></div>
+        <div class="buy"><div class="p">14 999 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/7bbd39f9aec7ed20/processor-amd-ryzen-5-8600g-oem/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/mb_power.jpg" alt="MSI PRO B650M-P"></div>
+        <div><div class="cat">Материнская плата</div><div class="nm">MSI PRO B650M-P</div>
+          <div class="sp"><span>AM5 · B650</span><span class="sep">·</span><span>4× DDR5</span><span class="sep">·</span><span>2× M.2 PCIe 4.0</span><span class="sep">·</span><span>2.5G LAN</span><span class="sep">·</span><span>HDMI + DisplayPort</span><span class="sep">·</span><span>mATX</span><span class="sep">·</span><span>TPM 2.0 для Windows 11</span></div></div>
+        <div class="buy"><div class="p">11 599 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/2a63664ce255ed20/materinskaa-plata-msi-pro-b650m-p/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/ram_patriot.jpg" alt="Patriot Viper Venom 2×16 ГБ DDR5-5600"></div>
+        <div><div class="cat">Оперативная память</div><div class="nm">Patriot Viper Venom DDR5-5600, 2×16 ГБ (PVV532G560C36K)</div>
+          <div class="sp"><span>32 ГБ (2×16)</span><span class="sep">·</span><span>DDR5-5600</span><span class="sep">·</span><span>CL36</span><span class="sep">·</span><span>двухканал</span><span class="sep">·</span><span>EXPO/XMP</span></div></div>
+        <div class="buy"><div class="p">46 305 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка 22 декабря</div><a class="lk" href="https://www.ozon.ru/product/patriot-memory-operativnaya-pamyat-viper-venom-ddr5-5600-mgts-ddr5-5600-mgts-2-x-16-1628554192/" target="_blank" rel="noopener">Купить на Ozon ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/cool_idcooling.jpg" alt="ID-COOLING SE-214-XT Basic"></div>
+        <div><div class="cat">Кулер процессора</div><div class="nm">ID-COOLING SE-214-XT Basic (воздушный)</div>
+          <div class="sp"><span>4 тепловые трубки</span><span class="sep">·</span><span>вентилятор 120 мм PWM</span><span class="sep">·</span><span>до 180 Вт</span><span class="sep">·</span><span>высота 150 мм</span><span class="sep">·</span><span>крепление AM5</span></div></div>
+        <div class="buy"><div class="p">1 419 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка «послезавтра»</div><a class="lk" href="https://www.ozon.ru/product/kuler-dlya-protsessora-id-cooling-se-214-xt-basic-180-vt-120-mm-pwm-4-teplotrubki-lga-1700-1851-am5-1674320877/" target="_blank" rel="noopener">Купить на Ozon ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/ssd_samsung_evo_oz.jpg" alt="Samsung 990 EVO Plus 1 ТБ NVMe"></div>
+        <div><div class="cat">SSD №1 — система и программы</div><div class="nm">Samsung 990 EVO Plus 1 ТБ M.2 NVMe (MZ-V9S1T0BW)</div>
+          <div class="sp"><span>1 ТБ</span><span class="sep">·</span><span>PCIe 4.0 x4</span><span class="sep">·</span><span>чтение до 7250 МБ/с, запись до 6300 МБ/с</span><span class="sep">·</span><span>TBW 600 ТБ</span></div></div>
+        <div class="buy"><div class="p">23 865 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка 23 декабря</div><a class="lk" href="https://www.ozon.ru/product/samsung-1-tb-vnutrenniy-ssd-disk-m-2-pci-e-4-0-mz-v9s1t0bw-2011686626/" target="_blank" rel="noopener">Купить на Ozon ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/ssd_samsung_evo_oz.jpg" alt="Samsung 990 EVO Plus 1 ТБ NVMe — второй диск"></div>
+        <div><div class="cat">SSD №2 — исходники, проекты, архив (вместо диска 2 ТБ)</div><div class="nm">Samsung 990 EVO Plus 1 ТБ M.2 NVMe (MZ-V9S1T0BW)</div>
+          <div class="sp"><span>1 ТБ</span><span class="sep">·</span><span>PCIe 4.0 x4</span><span class="sep">·</span><span>второй слот M.2 на плате</span><span class="sep">·</span><span>суммарно 2 ТБ быстрого NVMe</span></div></div>
+        <div class="buy"><div class="p">23 865 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка 23 декабря</div><a class="lk" href="https://www.ozon.ru/product/samsung-1-tb-vnutrenniy-ssd-disk-m-2-pci-e-4-0-mz-v9s1t0bw-2011686626/" target="_blank" rel="noopener">Купить на Ozon ↗</a><div class="avail">в DNS — 23 899 ₽, в наличии 1 шт</div></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/psu_pk650d.jpg" alt="DeepCool PK650D"></div>
+        <div><div class="cat">Блок питания</div><div class="nm">DeepCool PK650D, 650 Вт</div>
+          <div class="sp"><span>650 Вт</span><span class="sep">·</span><span>80 PLUS Bronze</span><span class="sep">·</span><span>APFC</span><span class="sep">·</span><span>120 мм тихий вентилятор</span><span class="sep">·</span><span>ATX</span><span class="sep">·</span><span>запас под видеокарту</span></div></div>
+        <div class="buy"><div class="p">4 899 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/766fbc98a7abd21a/blok-pitaniya-deepcool-gamerstorm-pk650d-r-pk650d-fa0b-wgeu-cernyj/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/case_cc360.jpg" alt="DeepCool CC360 ARGB"></div>
+        <div><div class="cat">Корпус</div><div class="nm">DeepCool CC360 ARGB, чёрный</div>
+          <div class="sp"><span>mATX · Mini-Tower</span><span class="sep">·</span><span>3 вентилятора 120 мм ARGB</span><span class="sep">·</span><span>сетчатая передняя панель</span><span class="sep">·</span><span>пылевые фильтры</span><span class="sep">·</span><span>кабель-менеджмент</span></div></div>
+        <div class="buy"><div class="p">4 350 ₽</div><span class="st cit">Ситилинк</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.citilink.ru/product/korpus-deepcool-cc360-argb-chernyi-bez-bp-atx-8x120mm-5x140mm-1xusb2-0-2024051/" target="_blank" rel="noopener">Купить в Ситилинк ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/mon_xiaomi.jpg" alt="Xiaomi Mini LED G Pro 27Qi 2026"></div>
+        <div><div class="cat">Монитор 2K mini-LED</div><div class="nm">Xiaomi Mini LED Gaming Monitor G Pro 27Qi 2026 (ELA6394EU), 27″</div>
+          <div class="sp"><span>2560×1440</span><span class="sep">·</span><span>IPS mini-LED, 1152 зоны</span><span class="sep">·</span><span>180 Гц</span><span class="sep">·</span><span>HDR1000</span><span class="sep">·</span><span>10-бит (8+FRC)</span><span class="sep">·</span><span>100% sRGB / 99% DCI-P3</span><span class="sep">·</span><span>регулировка высоты, Pivot</span></div></div>
+        <div class="buy"><div class="p">28 222 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка 22 декабря</div><a class="lk" href="https://www.ozon.ru/product/xiaomi-27-monitor-mini-led-gaming-g-pro-27qi-2026-eu-ela6394eu-ips-2560x1440-2k-180-gts-net-4179824014/" target="_blank" rel="noopener">Купить на Ozon ↗</a></div>
+      </div>
+
+    </div>
+    <div class="build-foot">
+      <div class="sumline">Итого с корпусом и монитором: <b>159 523 ₽</b></div>
+      <div class="hint">Два диска ставятся в оба слота M.2 платы MSI PRO B650M-P. Кулер SE-214-XT Basic (~150 мм) свободно помещается в CC360. Монитор подключается к плате (HDMI или DisplayPort) — видеокарты в сборке нет, работает встроенная Radeon 760M. С точным монитором из скриншота — G Pro 27i (33 309 ₽, 1 шт) — итог 164 610 ₽. Сумма по скриншоту была 131 600 ₽: реально дороже в основном из-за ОЗУ (46 305 ₽ вместо 25 000 ₽) и двух дисков. Сроки доставки Ozon меняются ежедневно — сверяйте при заказе.</div>
+    </div>
+  </section>
+
   <!-- ===================== CHECKS ===================== -->
   <h2 class="section-title">Совместимость и что проверить при покупке</h2>
   <div class="checks">
@@ -452,7 +555,7 @@
         <li><b>Наличие.</b> Цены DNS — из наличия в Златоусте; Ozon и Ситилинк — доставка/самовывоз в Златоуст. Наличие и цена меняются, сверяйте по ссылке.</li>
         <li><b>ОЗУ.</b> Для бюджетной сборки позже докупите вторую планку 16 ГБ 5600 — двухканал заметно ускорит встроенную графику.</li>
         <li><b>Windows 11.</b> Все сборки поддерживают: включите в BIOS <i>TPM 2.0 (fTPM)</i> и <i>Secure Boot</i>, ставьте с флешки. Лицензию Windows 11 приобретайте отдельно.</li>
-        <li><b>Корпуса.</b> Все три — Mini-Tower под mATX с запасом под кулер и видеокарту; блок питания устанавливается снизу/сзади. Проверьте при сборке, что кабели не мешают вентиляторам.</li>
+        <li><b>Корпуса.</b> Все варианты — Mini-Tower под mATX с запасом под кулер. В 4-м варианте два SSD ставятся в оба слота M.2 платы MSI PRO B650M-P, кулер SE-214-XT Basic (~150 мм) помещается в DeepCool CC360 (сетчатый фронт, 3 вентилятора 120 мм ARGB).</li>
       </ul>
     </div>
     <div class="box wide">
@@ -461,6 +564,7 @@
         <span><i style="background:#e35205"></i> DNS — цена из наличия в Златоусте</span>
         <span><i style="background:#0a5bd8"></i> Ситилинк — цена по Златоусту</span>
         <span><i style="background:#005bff"></i> Ozon — цена с доставкой в Златоуст</span>
+        <span><i style="background:#0c8f5a"></i> В 4-м варианте — цена, выбранная как самая дешёвая из трёх магазинов с учётом наличия/срока доставки</span>
       </div>
     </div>
   </div>
