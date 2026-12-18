@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сборки ПК для видеомонтажа — Златоуст, декабрь 2026</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#141a24; --muted:#5b6779; --line:#e3e8ef;
+    --accent:#0f6bff; --accent-soft:#e8f0ff; --green:#0c8f5a; --green-soft:#e6f6ee;
+    --amber:#b7791f; --amber-soft:#fff4e0; --violet:#6b46c1; --violet-soft:#f0eaff;
+    --radius:16px; --shadow:0 6px 24px rgba(18,32,58,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+
+  .hero{background:linear-gradient(135deg,#0c1630 0%,#13295a 55%,#0e4a8a 100%);color:#eaf1ff;border-radius:24px;padding:38px 40px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(64,160,255,.45),rgba(64,160,255,0) 65%)}
+  .hero h1{margin:0 0 10px;font-size:clamp(26px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em}
+  .hero p{margin:0;max-width:760px;color:#bcd0f0;font-size:16.5px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:7px 13px;border-radius:999px;font-size:13.5px;color:#dbe8ff}
+
+  .note{display:flex;gap:14px;align-items:flex-start;background:var(--amber-soft);border:1px solid #f3dfb8;color:#5c4413;border-radius:var(--radius);padding:16px 18px;margin-top:18px;font-size:14.5px}
+  .note b{color:#3e2e08}
+
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+  .sum{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .sum .tag{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .sum h3{margin:6px 0 12px;font-size:20px}
+  .sum .total{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .sum .total small{font-size:14px;font-weight:600;color:var(--muted)}
+  .sum ul{margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+  .sum li{padding:6px 0;border-top:1px dashed var(--line)}
+  .sum li:first-child{border-top:0}
+  .sum li b{color:var(--ink);font-weight:600}
+  .sum a.btn{margin-top:16px;text-decoration:none;text-align:center;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+  .dots{display:flex;gap:6px;margin:2px 0 2px}
+  .dots i{width:9px;height:9px;border-radius:50%;display:block}
+
+  .build{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .build-head{padding:26px 28px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+  .build-head .kicker{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .build-head h2{margin:4px 0 8px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em}
+  .build-head .desc{margin:0;color:var(--muted);max-width:700px;font-size:15px}
+  .build-head .price{text-align:right}
+  .build-head .price .v{font-size:32px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .build-head .price .l{font-size:13px;color:var(--muted)}
+  .build.budget .kicker{color:var(--green)} .build.medium .kicker{color:var(--accent)} .build.power .kicker{color:var(--violet)}
+
+  .power-box{margin:0;padding:16px 28px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:14.5px;color:#334155}
+  .power-box b{color:var(--ink)}
+
+  .parts{padding:8px 28px 6px}
+  .part{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .part:last-child{border-bottom:0}
+  .part .pic{width:96px;height:96px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:8px}
+  .part .pic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+  .part .cat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .part .nm{font-weight:700;font-size:16px;margin:2px 0 4px;line-height:1.3}
+  .part .sp{font-size:13.5px;color:var(--muted)}
+  .part .sp span{white-space:nowrap}
+  .part .sp .sep{color:#c2cad6;margin:0 6px}
+  .part .buy{text-align:right;min-width:170px}
+  .part .buy .p{font-size:20px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .part .buy .st{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff}
+  .st.dns{background:#e35205} .st.cit{background:#0a5bd8} .st.oz{background:#005bff}
+  .part .buy .lk{display:block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
+  .part .buy .lk:hover{text-decoration:underline}
+  .avail{font-size:12px;color:var(--green);margin-top:4px}
+  .avail.ord{color:var(--amber)}
+
+  .build-foot{padding:16px 28px 22px;background:#fbfcfe;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+  .build-foot .sumline{font-size:14px;color:var(--muted)}
+  .build-foot .sumline b{color:var(--ink);font-size:18px}
+  .build-foot .hint{font-size:13px;color:var(--muted);max-width:560px}
+
+  .section-title{margin:44px 0 14px;font-size:22px;letter-spacing:-.01em}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .box h4{margin:0 0 10px;font-size:16px}
+  .box ul{margin:0;padding-left:18px;color:#334155;font-size:14.5px}
+  .box li{margin:7px 0}
+  .box.wide{grid-column:1/-1}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  footer{margin-top:36px;color:var(--muted);font-size:13px;line-height:1.6}
+  footer b{color:var(--ink)}
+
+  @media (max-width:920px){
+    .summary{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr}
+    .part{grid-template-columns:80px 1fr;}
+    .part .pic{width:80px;height:80px}
+    .part .buy{grid-column:2;text-align:left;min-width:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+    .part .buy .p{font-size:18px}
+    .part .buy .lk{margin-top:0}
+    .hero{padding:28px 22px}
+    .build-head,.power-box,.parts,.build-foot{padding-left:20px;padding-right:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Три сборки ПК для видеомонтажа</h1>
+    <p>Без игр: упор на процессор, аппаратное кодирование видео (AV1 / HEVC / H.264) и качественный 2K-монитор. Бюджет, середина и мощный вариант — всё совместимо между собой, корпус не входит (по условию).</p>
+    <div class="meta">
+      <span class="chip">Златоуст, Челябинская обл.</span>
+      <span class="chip">Цены проверены 18.12.2026</span>
+      <span class="chip">DNS · Ситилинк · Ozon</span>
+      <span class="chip">Windows 11</span>
+    </div>
+  </header>
+
+  <div class="note">
+    <div style="font-size:20px;line-height:1">⚠️</div>
+    <div><b>Про цены на память и диски.</b> В декабре 2026 DDR5 и HDD заметно подорожали — это видно по реальным ценам из наличия. Поэтому 16 ГБ ОЗУ и 1 ТБ HDD занимают большую долю бюджета. Цены и наличие быстро меняются: перед покупкой откройте ссылку «Купить» и сверьте итог. В стоимость сборок <b>не входит корпус</b> (его не заказывали), клавиатура, мышь, роутер и Windows.</div>
+  </div>
+
+  <!-- ===================== SUMMARY ===================== -->
+  <section class="summary">
+    <div class="sum">
+      <div class="tag" style="color:#0c8f5a">Бюджетная</div>
+      <h3>Ryzen 5 8600G</h3>
+      <div class="total">91 425 <small>₽</small></div>
+      <ul>
+        <li><b>6 ядер / 12 потоков</b>, iGPU Radeon 760M</li>
+        <li>16 ГБ DDR5 (1 планка), 512 ГБ NVMe + 1 ТБ HDD</li>
+        <li>Монитор 27″ 2K IPS 75 Гц</li>
+        <li>Задачи: <b>только 1080p-монтаж</b></li>
+      </ul>
+      <a class="btn" href="#budget">Смотреть сборку</a>
+    </div>
+    <div class="sum">
+      <div class="tag" style="color:#0f6bff">Средняя</div>
+      <h3>Ryzen 7 8700G</h3>
+      <div class="total">114 482 <small>₽</small></div>
+      <ul>
+        <li><b>8 ядер / 16 потоков</b>, iGPU Radeon 780M</li>
+        <li>16 ГБ DDR5 <b>двухканал</b>, 512 ГБ NVMe + 1 ТБ HDD</li>
+        <li>Монитор 27″ 2K IPS 100 Гц, эргономика</li>
+        <li>Задачи: <b>1080p и лёгкий 4K</b></li>
+      </ul>
+      <a class="btn" href="#medium">Смотреть сборку</a>
+    </div>
+    <div class="sum">
+      <div class="tag" style="color:#6b46c1">Мощная</div>
+      <h3>Ryzen 9 9900X + Arc A380</h3>
+      <div class="total">170 039 <small>₽</small></div>
+      <ul>
+        <li><b>12 ядер / 24 потока</b> + дискретная Arc A380 6 ГБ</li>
+        <li>16 ГБ DDR5 двухканал, 1 ТБ NVMe + 1 ТБ HDD</li>
+        <li>Монитор 27″ 2K <b>mini-LED</b> 800 нит</li>
+        <li>Задачи: <b>уверенный 4K-монтаж</b></li>
+      </ul>
+      <a class="btn" href="#power">Смотреть сборку</a>
+    </div>
+  </section>
+
+  <!-- ===================== BUDGET ===================== -->
+  <section class="build budget" id="budget">
+    <div class="build-head">
+      <div>
+        <div class="kicker">Бюджетная сборка</div>
+        <h2>Ryzen 5 8600G — всё в одном процессоре</h2>
+        <p class="desc">Один процессор заменяет и CPU, и видеокарту: встроенная Radeon 760M сама кодирует H.264, HEVC и AV1. Минимум деталей — минимум цены.</p>
+      </div>
+      <div class="price"><div class="v">91 425 ₽</div><div class="l">с монитором, без корпуса</div></div>
+    </div>
+    <div class="power-box"><b>Что потянет:</b> монтаж Full HD 1080p (60 к/с) в Premiere Pro, DaVinci Resolve или CapCut — порезка, склейки, переходы, цветокоррекция, титры; быстрый аппаратный экспорт H.264/HEVC и AV1 через iGPU. 4K — только простые проекты и с прокси. Для игр не предназначена. Одна планка памяти — позже стоит докупить вторую (двухканал заметно ускорит встроенную графику).</div>
+    <div class="parts">
+
+      <div class="part">
+        <div class="pic"><img src="img/cpu_budget.jpg" alt="AMD Ryzen 5 8600G"></div>
+        <div><div class="cat">Процессор</div><div class="nm">AMD Ryzen 5 8600G (OEM)</div>
+          <div class="sp"><span>AM5</span><span class="sep">·</span><span>6 ядер / 12 потоков Zen 4</span><span class="sep">·</span><span>4.3–5.0 ГГц</span><span class="sep">·</span><span>Radeon 760M (8 CU RDNA 3)</span><span class="sep">·</span><span>65 Вт</span></div></div>
+        <div class="buy"><div class="p">14 999 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/7bbd39f9aec7ed20/processor-amd-ryzen-5-8600g-oem/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/mb_budget.jpg" alt="ASRock B650M-H/M.2+"></div>
+        <div><div class="cat">Материнская плата</div><div class="nm">ASRock B650M-H/M.2+</div>
+          <div class="sp"><span>AM5, B650</span><span class="sep">·</span><span>2× DDR5</span><span class="sep">·</span><span>1× M.2</span><span class="sep">·</span><span>mATX</span><span class="sep">·</span><span>видеовыходы HDMI + DisplayPort</span></div></div>
+        <div class="buy"><div class="p">8 499 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/f8f06aacf094d582/materinskaa-plata-asrock-b650m-hm2/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/ram_budget.jpg" alt="Patriot Signature Premium 16 ГБ DDR5"></div>
+        <div><div class="cat">Оперативная память</div><div class="nm">Patriot Signature Premium 1×16 ГБ DDR5-5600</div>
+          <div class="sp"><span>16 ГБ</span><span class="sep">·</span><span>5600 МГц</span><span class="sep">·</span><span>CL46</span><span class="sep">·</span><span>один модуль (второй слот свободен)</span></div></div>
+        <div class="buy"><div class="p">26 950 ₽</div><span class="st cit">Ситилинк</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.citilink.ru/product/pamyat-ddr5-16gb-5600mhz-patriot-psp516g560081h1-signature-premium-rtl-2016772/" target="_blank" rel="noopener">Купить в Ситилинк ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/cool_ag400.jpg" alt="DeepCool AG400 G2"></div>
+        <div><div class="cat">Кулер процессора</div><div class="nm">DeepCool AG400 G2 (воздушный)</div>
+          <div class="sp"><span>4 тепловые трубки</span><span class="sep">·</span><span>вентилятор 120 мм, до 2200 об/мин</span><span class="sep">·</span><span>крепление AM5</span><span class="sep">·</span><span>до ~220 Вт</span></div></div>
+        <div class="buy"><div class="p">1 650 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/a8f03adfdb20d0a4/kuler-dla-processora-deepcool-ag400-g2-r-ag400-bknpmg2-g-cernyj/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/ssd_budget.jpg" alt="ARDOR GAMING Simple 512 ГБ"></div>
+        <div><div class="cat">SSD</div><div class="nm">ARDOR GAMING Simple 512 ГБ M.2 NVMe</div>
+          <div class="sp"><span>512 ГБ</span><span class="sep">·</span><span>PCIe 3.0 x4</span><span class="sep">·</span><span>чтение до 3000 МБ/с</span><span class="sep">·</span><span>под систему, программы и кэш монтажа</span></div></div>
+        <div class="buy"><div class="p">7 899 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/635405bfdd0814cb/512-gb-m2-nvme-nakopitel-ardor-gaming-simple-si512qshi/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/hdd.jpg" alt="WD Blue 1 ТБ"></div>
+        <div><div class="cat">Жёсткий диск</div><div class="nm">WD Blue 1 ТБ (WD10EARZ)</div>
+          <div class="sp"><span>1 ТБ</span><span class="sep">·</span><span>SATA III</span><span class="sep">·</span><span>5400 об/мин</span><span class="sep">·</span><span>64 МБ кэш</span><span class="sep">·</span><span>CMR — под архив видео</span></div></div>
+        <div class="buy"><div class="p">14 399 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/c16e2a7888a2d9cb/1-tb-zestkij-disk-wd-blue-wd10earz/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/psu_budget.jpg" alt="MSI MAG A650BN"></div>
+        <div><div class="cat">Блок питания</div><div class="nm">MSI MAG A650BN</div>
+          <div class="sp"><span>650 Вт</span><span class="sep">·</span><span>80 PLUS Bronze</span><span class="sep">·</span><span>APFC</span><span class="sep">·</span><span>2× SATA ×5</span><span class="sep">·</span><span>запас по мощности большой</span></div></div>
+        <div class="buy"><div class="p">4 999 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/c394ca6eee812ff2/blok-pitania-msi-mag-a650bn-306-7zp2b19-ce0-cernyj/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/mon_budget.jpg" alt="AOC Q27B35E"></div>
+        <div><div class="cat">Монитор 2K</div><div class="nm">AOC Q27B35E, 27″</div>
+          <div class="sp"><span>2560×1440</span><span class="sep">·</span><span>IPS</span><span class="sep">·</span><span>75 Гц</span><span class="sep">·</span><span>350 кд/м²</span><span class="sep">·</span><span>контраст 1500:1</span><span class="sep">·</span><span>HDMI + DP</span><span class="sep">·</span><span>VESA</span></div></div>
+        <div class="buy"><div class="p">12 030 ₽</div><span class="st cit">Ситилинк</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.citilink.ru/product/monitor-aoc-27-q27b35e-ips-2k-cher-1ms-hdmi-dp-has-75hz-350cd-ex-2135440" target="_blank" rel="noopener">Купить в Ситилинк ↗</a></div>
+      </div>
+
+    </div>
+    <div class="build-foot">
+      <div class="sumline">Итого без корпуса: <b>91 425 ₽</b></div>
+      <div class="hint">Монитор подключается к материнской плате (HDMI или DisplayPort). Корпус, клавиатура, мышь и роутер — ваши.</div>
+    </div>
+  </section>
+
+  <!-- ===================== MEDIUM ===================== -->
+  <section class="build medium" id="medium">
+    <div class="build-head">
+      <div>
+        <div class="kicker">Средняя сборка</div>
+        <h2>Ryzen 7 8700G — восьмиядерник с Radeon 780M</h2>
+        <p class="desc">Тот же принцип «без отдельной видеокарты», но ядер больше, а встроенная графика 780M — заметно быстрее. Память уже в двухканале, что критично для iGPU.</p>
+      </div>
+      <div class="price"><div class="v">114 482 ₽</div><div class="l">с монитором, без корпуса</div></div>
+    </div>
+    <div class="power-box"><b>Что потянет:</b> уверенный монтаж 1080p и 2K/4K-материалов средней тяжести, многослойные таймлайны, цветокоррекцию, шумоподавление, несложную графику. Экспорт H.264/HEVC/AV1 — аппаратно, быстро. Radeon 780M по уровню близка к начальной дискретной видеокарте, поэтому лёгкие GPU-задачи (ускорение эффектов, простые 3D-сцены) тоже по силам. 32 ГБ — задел на будущее, если появятся более тяжёлые проекты.</div>
+    <div class="parts">
+
+      <div class="part">
+        <div class="pic"><img src="img/cpu_medium.jpg" alt="AMD Ryzen 7 8700G"></div>
+        <div><div class="cat">Процессор</div><div class="nm">AMD Ryzen 7 8700G (OEM)</div>
+          <div class="sp"><span>AM5</span><span class="sep">·</span><span>8 ядер / 16 потоков Zen 4</span><span class="sep">·</span><span>4.2–5.1 ГГц</span><span class="sep">·</span><span>Radeon 780M (12 CU RDNA 3)</span><span class="sep">·</span><span>65 Вт</span></div></div>
+        <div class="buy"><div class="p">23 156 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка в Златоуст</div><a class="lk" href="https://www.ozon.ru/product/protsessor-amd-ryzen-7-8700g-am5-oem-100-000001236-1750875328/" target="_blank" rel="noopener">Купить на Ozon ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/mb_medium.jpg" alt="GIGABYTE B650M D3HP"></div>
+        <div><div class="cat">Материнская плата</div><div class="nm">GIGABYTE B650M D3HP</div>
+          <div class="sp"><span>AM5, B650</span><span class="sep">·</span><span>4× DDR5</span><span class="sep">·</span><span>2× M.2</span><span class="sep">·</span><span>mATX</span><span class="sep">·</span><span>видеовыходы HDMI + DisplayPort</span></div></div>
+        <div class="buy"><div class="p">11 299 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/23854ce856b3ed20/materinskaa-plata-gigabyte-b650m-d3hp/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/ram_medium.jpg" alt="Kingston FURY Beast DDR5 2×8 ГБ"></div>
+        <div><div class="cat">Оперативная память</div><div class="nm">Kingston FURY Beast DDR5-6000, 2×8 ГБ (KF560C30BBEK2-16)</div>
+          <div class="sp"><span>16 ГБ (2×8)</span><span class="sep">·</span><span>6000 МГц</span><span class="sep">·</span><span>CL30</span><span class="sep">·</span><span>двухканал — важно для 780M</span><span class="sep">·</span><span>EXPO/XMP</span></div></div>
+        <div class="buy"><div class="p">34 790 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка в Златоуст</div><a class="lk" href="https://www.ozon.ru/product/kingston-operativnaya-pamyat-kingston-fury-beast-ddr5-6000-mgts-2-x-8-gb-kf560c30bbek2-16-5430018268/" target="_blank" rel="noopener">Купить на Ozon ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/cool_ag400.jpg" alt="DeepCool AG400 G2"></div>
+        <div><div class="cat">Кулер процессора</div><div class="nm">DeepCool AG400 G2 (воздушный)</div>
+          <div class="sp"><span>4 тепловые трубки</span><span class="sep">·</span><span>вентилятор 120 мм</span><span class="sep">·</span><span>крепление AM5</span><span class="sep">·</span><span>для 65 Вт с запасом</span></div></div>
+        <div class="buy"><div class="p">1 650 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/a8f03adfdb20d0a4/kuler-dla-processora-deepcool-ag400-g2-r-ag400-bknpmg2-g-cernyj/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/ssd_medium.jpg" alt="ARDOR GAMING Ally 512 ГБ"></div>
+        <div><div class="cat">SSD</div><div class="nm">ARDOR GAMING Ally 512 ГБ M.2 NVMe</div>
+          <div class="sp"><span>512 ГБ</span><span class="sep">·</span><span>PCIe 4.0 x4</span><span class="sep">·</span><span>чтение до 7000 МБ/с</span><span class="sep">·</span><span>шустрый системный и кэш-диск</span></div></div>
+        <div class="buy"><div class="p">9 299 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/9089e5313d6789c3/512-gb-m2-nvme-nakopitel-ardor-gaming-ally-alg4512tks/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/hdd.jpg" alt="WD Blue 1 ТБ"></div>
+        <div><div class="cat">Жёсткий диск</div><div class="nm">WD Blue 1 ТБ (WD10EARZ)</div>
+          <div class="sp"><span>1 ТБ</span><span class="sep">·</span><span>SATA III</span><span class="sep">·</span><span>5400 об/мин</span><span class="sep">·</span><span>64 МБ кэш</span><span class="sep">·</span><span>CMR — под архив видео</span></div></div>
+        <div class="buy"><div class="p">14 399 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/c16e2a7888a2d9cb/1-tb-zestkij-disk-wd-blue-wd10earz/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/psu_budget.jpg" alt="MSI MAG A650BN"></div>
+        <div><div class="cat">Блок питания</div><div class="nm">MSI MAG A650BN</div>
+          <div class="sp"><span>650 Вт</span><span class="sep">·</span><span>80 PLUS Bronze</span><span class="sep">·</span><span>APFC</span><span class="sep">·</span><span>SATA ×5</span><span class="sep">·</span><span>мощности хватает с большим запасом</span></div></div>
+        <div class="buy"><div class="p">4 999 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/c394ca6eee812ff2/blok-pitania-msi-mag-a650bn-306-7zp2b19-ce0-cernyj/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/mon_medium.jpg" alt="Samsung ViewFinity S6"></div>
+        <div><div class="cat">Монитор 2K</div><div class="nm">Samsung ViewFinity S6 (S27F610EAIXCI), 27″</div>
+          <div class="sp"><span>2560×1440</span><span class="sep">·</span><span>IPS</span><span class="sep">·</span><span>100 Гц</span><span class="sep">·</span><span>300 кд/м²</span><span class="sep">·</span><span>2× HDMI + DP</span><span class="sep">·</span><span>регулировка высоты и поворот</span><span class="sep">·</span><span>Flicker Free</span></div></div>
+        <div class="buy"><div class="p">14 890 ₽</div><span class="st cit">Ситилинк</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.citilink.ru/product/monitor-samsung-27-s27f610eaixci-ips-2k-cher-5ms-hdmi-dp-has-piv-100hz-2088627" target="_blank" rel="noopener">Купить в Ситилинк ↗</a></div>
+      </div>
+
+    </div>
+    <div class="build-foot">
+      <div class="sumline">Итого без корпуса: <b>114 482 ₽</b></div>
+      <div class="hint">Монитор подключается к материнской плате (HDMI или DisplayPort). Если нужен более «сочный» экран — можно взять mini-LED из мощной сборки (+13 109 ₽).</div>
+    </div>
+  </section>
+
+  <!-- ===================== POWER ===================== -->
+  <section class="build power" id="power">
+    <div class="build-head">
+      <div>
+        <div class="kicker">Мощная сборка</div>
+        <h2>Ryzen 9 9900X + Intel Arc A380</h2>
+        <p class="desc">12 ядер Zen 5 для рендера и таймлайнов, плюс недорогая дискретная видеокарта Arc A380 с двумя медиадвижками и аппаратным AV1. Двухбашенный воздушный кулер и БП 80+ Gold.</p>
+      </div>
+      <div class="price"><div class="v">170 039 ₽</div><div class="l">с mini-LED монитором, без корпуса</div></div>
+    </div>
+    <div class="power-box"><b>Что потянет:</b> монтаж 4K (включая 4K60 и 10-бит) в DaVinci Resolve и Premiere Pro, многокамерные проекты, тяжёлые эффекты и цветокоррекцию, шумоподавление. Arc A380 ускоряет эффекты и даёт очень быстрый аппаратный экспорт AV1 / HEVC / H.264 с двумя движками кодирования; 6 ГБ VRAM хватит для эффектов, лёгкого 3D и Blender (Eevee). Видеокарта не игровая — для игр она слабая, и бралась не для них. С Samsung ViewFinity S6 вместо mini-LED итог — <b>156 930 ₽</b>.</div>
+    <div class="parts">
+
+      <div class="part">
+        <div class="pic"><img src="img/cpu_power.jpg" alt="AMD Ryzen 9 9900X"></div>
+        <div><div class="cat">Процессор</div><div class="nm">AMD Ryzen 9 9900X (OEM)</div>
+          <div class="sp"><span>AM5</span><span class="sep">·</span><span>12 ядер / 24 потока Zen 5</span><span class="sep">·</span><span>4.4–5.6 ГГц</span><span class="sep">·</span><span>L3 64 МБ</span><span class="sep">·</span><span>120 Вт</span><span class="sep">·</span><span>встроенная графика Radeon</span></div></div>
+        <div class="buy"><div class="p">36 355 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка в Златоуст</div><a class="lk" href="https://www.ozon.ru/product/amd-protsessor-cpu-ryzen-9-9900x-oem-100-000000662-base-4-40ghz-turbo-5-60ghz-gpu-radeon-graphics-2103778635/" target="_blank" rel="noopener">Купить на Ozon ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/gpu.jpg" alt="ASRock Intel Arc A380 Challenger ITX OC 6 ГБ"></div>
+        <div><div class="cat">Видеокарта (недорогая, для кодирования и ускорения)</div><div class="nm">ASRock Intel Arc A380 Challenger ITX OC 6 ГБ</div>
+          <div class="sp"><span>6 ГБ GDDR6</span><span class="sep">·</span><span>96 бит</span><span class="sep">·</span><span>75 Вт, без доп. питания</span><span class="sep">·</span><span>HDMI + 3× DisplayPort</span><span class="sep">·</span><span>аппаратные AV1 / HEVC / H.264</span></div></div>
+        <div class="buy"><div class="p">18 800 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка в Златоуст</div><a class="lk" href="https://www.ozon.ru/product/asrock-videokarta-intel-arc-a380-challenger-itx-oc-6-gb-a380-cli-6go-1637458639/" target="_blank" rel="noopener">Купить на Ozon ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/mb_power.jpg" alt="MSI PRO B650M-P"></div>
+        <div><div class="cat">Материнская плата</div><div class="nm">MSI PRO B650M-P</div>
+          <div class="sp"><span>AM5, B650</span><span class="sep">·</span><span>4× DDR5</span><span class="sep">·</span><span>2× M.2</span><span class="sep">·</span><span>PCIe 4.0 x16 под видеокарту</span><span class="sep">·</span><span>mATX</span></div></div>
+        <div class="buy"><div class="p">11 599 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/2a63664ce255ed20/materinskaa-plata-msi-pro-b650m-p/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/ram_medium.jpg" alt="Kingston FURY Beast DDR5 2×8 ГБ"></div>
+        <div><div class="cat">Оперативная память</div><div class="nm">Kingston FURY Beast DDR5-6000, 2×8 ГБ (KF560C30BBEK2-16)</div>
+          <div class="sp"><span>16 ГБ (2×8)</span><span class="sep">·</span><span>6000 МГц</span><span class="sep">·</span><span>CL30</span><span class="sep">·</span><span>двухканал</span><span class="sep">·</span><span>EXPO/XMP</span></div></div>
+        <div class="buy"><div class="p">34 790 ₽</div><span class="st oz">Ozon</span><div class="avail">Доставка в Златоуст</div><a class="lk" href="https://www.ozon.ru/product/kingston-operativnaya-pamyat-kingston-fury-beast-ddr5-6000-mgts-2-x-8-gb-kf560c30bbek2-16-5430018268/" target="_blank" rel="noopener">Купить на Ozon ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/cool_ag620.jpg" alt="DeepCool AG620 G2"></div>
+        <div><div class="cat">Кулер процессора</div><div class="nm">DeepCool AG620 G2 (двухбашенный, воздушный)</div>
+          <div class="sp"><span>6 тепловых трубок</span><span class="sep">·</span><span>2 вентилятора 120 мм</span><span class="sep">·</span><span>крепление AM5</span><span class="sep">·</span><span>до ~260 Вт — для 9900X</span></div></div>
+        <div class="buy"><div class="p">3 499 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/aaec1765db20d0a4/kuler-dla-processora-deepcool-ag620-g2-r-ag620-bknpmg2-g-cernyj/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/ssd_power.jpg" alt="Kingston NV3 1 ТБ"></div>
+        <div><div class="cat">SSD</div><div class="nm">Kingston NV3 1 ТБ M.2 NVMe</div>
+          <div class="sp"><span>1 ТБ</span><span class="sep">·</span><span>PCIe 4.0 x4</span><span class="sep">·</span><span>чтение до 6000 МБ/с</span><span class="sep">·</span><span>система + активные проекты</span></div></div>
+        <div class="buy"><div class="p">15 799 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/fe0d78e690d9d582/1000-gb-m2-nvme-nakopitel-kingston-nv3-snv3s1000g/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/hdd.jpg" alt="WD Blue 1 ТБ"></div>
+        <div><div class="cat">Жёсткий диск</div><div class="nm">WD Blue 1 ТБ (WD10EARZ)</div>
+          <div class="sp"><span>1 ТБ</span><span class="sep">·</span><span>SATA III</span><span class="sep">·</span><span>5400 об/мин</span><span class="sep">·</span><span>64 МБ кэш</span><span class="sep">·</span><span>CMR — архив исходников</span></div></div>
+        <div class="buy"><div class="p">14 399 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/c16e2a7888a2d9cb/1-tb-zestkij-disk-wd-blue-wd10earz/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/psu_power.jpg" alt="Cougar GEC 750"></div>
+        <div><div class="cat">Блок питания</div><div class="nm">Cougar GEC 750</div>
+          <div class="sp"><span>750 Вт</span><span class="sep">·</span><span>80 PLUS Gold</span><span class="sep">·</span><span>APFC</span><span class="sep">·</span><span>2× 4+4 pin CPU</span><span class="sep">·</span><span>запас под 9900X + видеокарту</span></div></div>
+        <div class="buy"><div class="p">6 799 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/d09be119f4d1c823/blok-pitania-cougar-gec-750-31gc0750001p-cernyj/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+      <div class="part">
+        <div class="pic"><img src="img/mon_miniled.jpg" alt="TCL 27P2A PRO mini-LED"></div>
+        <div><div class="cat">Монитор 2K mini-LED</div><div class="nm">TCL 27P2A PRO, 27″</div>
+          <div class="sp"><span>2560×1440</span><span class="sep">·</span><span>IPS mini-LED</span><span class="sep">·</span><span>800 кд/м²</span><span class="sep">·</span><span>HDR</span><span class="sep">·</span><span>DisplayPort / HDMI</span><span class="sep">·</span><span>сочная картинка</span></div></div>
+        <div class="buy"><div class="p">27 999 ₽</div><span class="st dns">DNS</span><div class="avail">В наличии в Златоусте</div><a class="lk" href="https://www.dns-shop.ru/product/611d3d6caf8ecf8e/27-monitor-tcl-27p2a-pro-seryj/" target="_blank" rel="noopener">Купить на DNS ↗</a></div>
+      </div>
+
+    </div>
+    <div class="build-foot">
+      <div class="sumline">Итого без корпуса: <b>170 039 ₽</b> (с Samsung S6 — 156 930 ₽)</div>
+      <div class="hint">Монитор подключается к видеокарте Arc A380 (DisplayPort или HDMI). Перед первым включением включите «Above 4G Decoding» и Resizable BAR в BIOS — для Arc это желательно.</div>
+    </div>
+  </section>
+
+  <!-- ===================== CHECKS ===================== -->
+  <h2 class="section-title">Совместимость и что проверить при покупке</h2>
+  <div class="checks">
+    <div class="box">
+      <h4>Почему всё подходит друг к другу</h4>
+      <ul>
+        <li><b>Один сокет AM5 и чипсет B650</b> во всех трёх сборках — процессоры совместимы с платами.</li>
+        <li><b>Память DDR5</b> подходит к B650; в средней и мощной — комплект 2×8 ГБ для двухканала, в бюджетной — 1×16 ГБ, второй слот свободен.</li>
+        <li><b>Кулеры DeepCool AG400/AG620 G2</b> поддерживают крепление AM5; AG620 взят под горячий 9900X (120 Вт), AG400 — под 65-ваттные 8600G/8700G.</li>
+        <li><b>Питание:</b> 8600G/8700G + iGPU — это ~150–200 Вт под нагрузкой, 650 Вт Bronze с большим запасом; 9900X + Arc A380 (75 Вт) — 750 Вт Gold.</li>
+        <li><b>Видеовыходы:</b> у плат есть HDMI/DisplayPort — в бюджетной и средней сборках монитор идёт от процессора. В мощной — от Arc A380.</li>
+        <li><b>Накопители:</b> M.2 NVMe ставится в слот M.2, HDD — в SATA; в платах есть оба разъёма.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Нюансы перед оплатой</h4>
+      <ul>
+        <li><b>BIOS.</b> Для Ryzen 9000 (9900X) и 8000G на платах B650 может понадобиться свежая прошивка. Попросите продавца проверить/обновить BIOS или уточните версию.</li>
+        <li><b>Наличие.</b> Цены DNS — из наличия в Златоусте; Ozon и Ситилинк — доставка/самовывоз в Златоуст. Наличие и цена меняются, сверяйте по ссылке.</li>
+        <li><b>ОЗУ.</b> Для бюджетной сборки позже докупите вторую планку 16 ГБ 5600 — двухканал заметно ускорит встроенную графику.</li>
+        <li><b>Windows 11.</b> Все сборки поддерживают: включите в BIOS <i>TPM 2.0 (fTPM)</i> и <i>Secure Boot</i>, ставьте с флешки. Лицензию Windows 11 приобретайте отдельно.</li>
+        <li><b>Корпус.</b> Не входит по условию — понадобится ATX/mATX-корпус с местом под HDD и кулер высотой до ~160 мм (AG620).</li>
+      </ul>
+    </div>
+    <div class="box wide">
+      <h4>Обозначения магазинов</h4>
+      <div class="legend">
+        <span><i style="background:#e35205"></i> DNS — цена из наличия в Златоусте</span>
+        <span><i style="background:#0a5bd8"></i> Ситилинк — цена по Златоусту</span>
+        <span><i style="background:#005bff"></i> Ozon — цена с доставкой в Златоуст</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>Как считалось.</b> Цены и наличие проверены 18.12.2026 для Златоуста (Челябинская область) на сайтах DNS, Ситилинк и Ozon. В суммы входят системный блок (без корпуса) и один монитор; клавиатура, мышь, роутер и Windows 11 — отдельно. Цены на комплектующие, особенно DDR5 и HDD, могут меняться ежедневно — перед покупкой откройте ссылку «Купить» и сверьте итоговую стоимость.<br>
+    Изображения комплектующих — превью с карточек товаров DNS, Ситилинк и Ozon.
+  </footer>
+
+</div>
+</body>
+</html>
